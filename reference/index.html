@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mico's CS Journey</title>
+<style>
+:root{--bg:#070b1a;--ink:#e9eeff;--mut:#8f9bc4;--star:#fff3c4;--acc:#7dd3fc;--glow:#fbbf24}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 20% 0%,#16204a,var(--bg) 60%);color:var(--ink);font:16px/1.7 system-ui,Segoe UI,sans-serif;padding-bottom:70px}
+#sky{position:fixed;inset:0;z-index:-1}
+.edit{background:#fde047;color:#111;padding:0 4px;border-radius:3px;font-weight:600}
+section{min-height:100vh;padding:12vh 6vw 8vh;position:relative}
+.eyebrow{color:var(--acc);letter-spacing:.2em;text-transform:uppercase;font-size:.8rem}
+h1{font-size:clamp(2.4rem,7vw,5rem);line-height:1.05;margin:.2em 0}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc),var(--glow));-webkit-background-clip:text;color:transparent}
+h2{font-size:clamp(1.8rem,4vw,2.8rem);margin:.1em 0}
+.intro{display:flex;flex-direction:column;justify-content:center;max-width:760px}
+.hint{margin-top:2rem;color:var(--mut);animation:float 2s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(8px)}}
+.sky{position:relative;height:62vh;min-height:380px;margin-top:2vh}
+.sky svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sky line{stroke:var(--acc);stroke-opacity:.45;stroke-width:1.2;stroke-dasharray:2000;stroke-dashoffset:2000;transition:stroke-dashoffset 2.4s ease}
+.sky.in line{stroke-dashoffset:0}
+.star{position:absolute;transform:translate(-50%,-50%);background:none;border:0;cursor:pointer;color:var(--ink);font:13px system-ui;display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;transition:opacity .8s}
+.sky.in .star{opacity:1}
+.star i{width:16px;height:16px;border-radius:50%;background:var(--star);box-shadow:0 0 12px 3px var(--glow),0 0 40px 10px #fbbf2455;transition:.25s;animation:tw 3s infinite alternate}
+.star:hover i,.star:focus-visible i{transform:scale(1.6);box-shadow:0 0 20px 6px var(--glow),0 0 60px 18px #fbbf2488}
+.star b{font-weight:500;max-width:130px;text-align:center;opacity:.85}
+@keyframes tw{to{filter:brightness(.8)}}
+#panel{position:fixed;inset:0;z-index:30;display:none;place-items:center;background:#02041099;backdrop-filter:blur(4px);padding:20px}
+#panel.open{display:grid}
+#panel article{max-width:560px;width:100%;background:#0d1330;border:1px solid #fbbf2466;border-radius:18px;padding:28px;box-shadow:0 0 60px #fbbf2433;animation:pop .3s}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+#panel .meta{color:var(--glow);font-size:.8rem;letter-spacing:.15em;text-transform:uppercase}
+#panel button{margin-top:10px;background:none;border:1px solid var(--mut);color:var(--ink);padding:6px 16px;border-radius:99px;cursor:pointer}
+#bar{position:fixed;left:0;right:0;bottom:0;height:64px;z-index:20;background:#070b1aee;border-top:1px solid #ffffff1f;backdrop-filter:blur(8px)}
+#track{position:absolute;left:8%;right:8%;top:22px;height:3px;background:#ffffff22;border-radius:3px}
+#fill{height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--glow));border-radius:3px}
+#pin{position:absolute;top:-9px;left:0;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--glow);box-shadow:0 0 14px var(--glow);pointer-events:none}
+.pt{position:absolute;top:-6px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#0d1330;border:2px solid #ffffff55;cursor:pointer;padding:0;transition:.3s}
+.pt.on{border-color:var(--acc);background:var(--acc)}
+.pt span{position:absolute;top:20px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--mut);white-space:nowrap}
+.pt.cur span{color:var(--ink)}
+footer{margin-top:4vh;overflow:hidden;position:relative;height:150px;border-top:1px solid #ffffff1f}
+footer p{text-align:center;color:var(--mut);margin:14px 0 0;font-size:.9rem}
+.road{position:absolute;bottom:0;left:0;right:0;height:34px;background:#1b2140}
+.road:after{content:"";position:absolute;left:0;right:0;top:15px;border-top:3px dashed #fbbf2488}
+.jeep{position:absolute;bottom:22px;left:-200px;width:150px;animation:drive 14s linear infinite}
+@keyframes drive{to{left:105%}}
+@media(max-width:700px){.pt span{font-size:9px}.star b{max-width:90px;font-size:11px}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+
+<section id="s0" class="intro" data-label="Intro">
+ <div class="eyebrow">AISAT &middot; BS Computer Science</div>
+ <h1>Hi, I'm <em>Mico Andrei Espino</em>.</h1>
+ <p>Write your self-introduction here: who you are, where you're from, what drives you. <span class="edit">[EDIT]</span></p>
+ <p>This site maps my college journey as constellations. Every star is a story.</p>
+ <div class="hint">&#8595; Scroll, or use the journey bar below</div>
+</section>
+
+<div id="sections"></div>
+
+<footer>
+ <p>Thanks for riding along on my journey. &middot; Mico Andrei A. Espino &middot; SE101 Final Project</p>
+ <div class="road"></div>
+ <svg class="jeep" viewBox="0 0 150 60"><rect x="4" y="14" width="136" height="32" rx="8" fill="#e11d48"/><rect x="4" y="34" width="136" height="6" fill="#fbbf24"/><rect x="14" y="19" width="22" height="13" rx="3" fill="#bae6fd"/><rect x="42" y="19" width="22" height="13" rx="3" fill="#bae6fd"/><rect x="70" y="19" width="22" height="13" rx="3" fill="#bae6fd"/><rect x="98" y="19" width="30" height="13" rx="3" fill="#bae6fd"/><rect x="2" y="6" width="100" height="6" rx="3" fill="#fbbf24"/><circle cx="32" cy="48" r="9" fill="#111"/><circle cx="32" cy="48" r="4" fill="#94a3b8"/><circle cx="112" cy="48" r="9" fill="#111"/><circle cx="112" cy="48" r="4" fill="#94a3b8"/></svg>
+</footer>
+
+<div id="panel"><article><div class="meta"></div><h2></h2><p></p><button>Close (Esc)</button></article></div>
+
+<nav id="bar" aria-label="Journey progress"><div id="track"><div id="fill"></div><div id="pin"></div></div></nav>
+
+<script>
+// ===== EDIT YOUR CONTENT HERE =====
+// x,y = star position in % of the sky. Stars connect in order.
+const YEARS=[
+ {label:"1st Year",title:"First Year",sub:"Where it all started",posts:[
+  {t:"Why I chose my first program",x:12,y:30,b:"Write this post. [EDIT]"},
+  {t:"First day at AISAT",x:32,y:70,b:"Write this post. [EDIT]"},
+  {t:"First programming lesson",x:52,y:25,b:"Write this post. [EDIT]"},
+  {t:"Shifting to CS (2nd sem)",x:74,y:62,b:"Why you shifted to BSCS in 1st year, 2nd semester, and who helped you decide. [EDIT]"},
+  {t:"Lessons from year one",x:90,y:28,b:"Write this post. [EDIT]"}]},
+ {label:"2nd Year",title:"Second Year",sub:"Building the foundation",posts:[
+  {t:"Data structures struggle",x:14,y:60,b:"Write this post. [EDIT]"},
+  {t:"First real project",x:36,y:28,b:"Write this post. [EDIT]"},
+  {t:"Databases",x:58,y:66,b:"Write this post. [EDIT]"},
+  {t:"Group work lessons",x:84,y:34,b:"Write this post. [EDIT]"}]},
+ {label:"3rd Year",title:"Third Year",sub:"Going deeper",posts:[
+  {t:"Web development",x:12,y:35,b:"Write this post. [EDIT]"},
+  {t:"Software design",x:30,y:72,b:"Write this post. [EDIT]"},
+  {t:"Proudest project",x:55,y:30,b:"Write this post. [EDIT]"},
+  {t:"Learning Git",x:72,y:68,b:"Write this post. [EDIT]"},
+  {t:"Biggest challenge",x:91,y:38,b:"Write this post. [EDIT]"}]},
+ {label:"4th Year",title:"Fourth Year",sub:"The final stretch",posts:[
+  {t:"Where I am now",x:15,y:55,b:"Write this post. [EDIT]"},
+  {t:"What SE101 taught me",x:38,y:25,b:"Write this post. [EDIT]"},
+  {t:"Building this blog",x:62,y:68,b:"Write this post. [EDIT]"},
+  {t:"Looking ahead",x:86,y:32,b:"Write this post. [EDIT]"}]},
+ {label:"Reflection",title:"Final Reflection",sub:"Looking back at the whole sky",posts:[
+  {t:"Letter to my first-year self",x:25,y:40,b:"Write this post. [EDIT]"},
+  {t:"Thank you",x:50,y:68,b:"Write this post. [EDIT]"},
+  {t:"What's next",x:76,y:35,b:"Write this post. [EDIT]"}]}
+];
+// ==================================
+const wrap=document.getElementById('sections'),panel=document.getElementById('panel');
+YEARS.forEach((y,i)=>{
+ const s=document.createElement('section');s.id='s'+(i+1);s.dataset.label=y.label;
+ let lines='';for(let k=0;k<y.posts.length-1;k++){const a=y.posts[k],b=y.posts[k+1];
+  lines+=`<line x1="${a.x}%" y1="${a.y}%" x2="${b.x}%" y2="${b.y}%"/>`}
+ s.innerHTML=`<div class="eyebrow">${y.sub}</div><h2>${y.title}</h2><div class="sky"><svg>${lines}</svg>`+
+  y.posts.map((p,j)=>`<button class="star" style="left:${p.x}%;top:${p.y}%" data-y="${i}" data-p="${j}"><i style="animation-delay:${j*.4}s"></i><b>${p.t}</b></button>`).join('')+'</div>';
+ wrap.appendChild(s)});
+const secs=[...document.querySelectorAll('section')];
+wrap.addEventListener('click',e=>{const b=e.target.closest('.star');if(!b)return;
+ const y=YEARS[b.dataset.y],p=y.posts[b.dataset.p];
+ panel.querySelector('.meta').textContent=y.title+' · star '+(+b.dataset.p+1)+' of '+y.posts.length;
+ panel.querySelector('h2').textContent=p.t;panel.querySelector('p').textContent=p.b;panel.classList.add('open')});
+panel.onclick=e=>{if(e.target===panel||e.target.tagName==='BUTTON')panel.classList.remove('open')};
+addEventListener('keydown',e=>{if(e.key==='Escape')panel.classList.remove('open')});
+const track=document.getElementById('track'),fill=document.getElementById('fill'),pin=document.getElementById('pin');
+const pts=secs.map((s,i)=>{const b=document.createElement('button');b.className='pt';b.style.left=(i/(secs.length-1)*100)+'%';
+ b.innerHTML=`<span>${s.dataset.label}</span>`;b.onclick=()=>s.scrollIntoView();track.appendChild(b);return b});
+function update(){
+ const mid=innerHeight*.5;let cur=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<mid)cur=i});
+ let f=cur;if(cur<secs.length-1){const a=secs[cur].getBoundingClientRect().top,b=secs[cur+1].getBoundingClientRect().top;f=cur+Math.min(1,Math.max(0,(mid-a)/(b-a)))}
+ const pct=f/(secs.length-1)*100;fill.style.width=pct+'%';pin.style.left=pct+'%';
+ pts.forEach((p,i)=>{p.classList.toggle('on',i<=cur);p.classList.toggle('cur',i===cur)});
+}
+addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.3});
+document.querySelectorAll('.sky').forEach(s=>io.observe(s));
+const c=document.getElementById('sky'),x=c.getContext('2d');let S=[];
+function init(){c.width=innerWidth;c.height=innerHeight;S=Array.from({length:140},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.4+.2,p:Math.random()*6}))}
+function draw(t){x.clearRect(0,0,c.width,c.height);S.forEach(s=>{x.globalAlpha=.4+.6*Math.abs(Math.sin(t/1500+s.p));x.fillStyle='#fff';x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill()});requestAnimationFrame(draw)}
+addEventListener('resize',init);init();requestAnimationFrame(draw);
+</script>
+</body>
+</html>
